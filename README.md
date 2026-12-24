@@ -1,31 +1,40 @@
-# PortfolioApp
+# Kabeer Chaturvedi's portfolio
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 11.1.1.
+The site at [kabeerchaturvedi.com](https://kabeerchaturvedi.com), built with Next.js, React and Three.js.
 
-## Requirements
+## Run it
 
-Use Node 14 (`nvm use` reads it from `.nvmrc`). The Angular 11 build does not run on current Node versions.
+Needs Node 20.9 or newer (`nvm use` reads the version from `.nvmrc`).
 
-## Development server
+```sh
+npm install
+npm run dev
+```
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
+Then open http://localhost:3000.
 
-## Code scaffolding
+## Change it
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+- `src/content.ts` holds all the wording, links, jobs, projects and technologies.
+- `src/app/page.tsx` is the page, and `src/app/globals.css` is its look.
+- `src/components/Blocks.tsx` is the 3D "KC" in the hero. `src/components/monogram.ts` is the grid the letters are drawn on.
+- `public/` holds images, icons and the `CNAME` file for the domain.
 
-## Build
+## Check it
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory. Use the `--prod` flag for a production build.
+```sh
+npm run lint
+npm run typecheck
+npm run build
+npm test
+```
 
-## Running unit tests
+`npm test` checks the built site in `out/`, so build first.
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+## Publish it
 
-## Running end-to-end tests
+```sh
+npm run deploy
+```
 
-Run `ng e2e` to execute the end-to-end tests via [Protractor](http://www.protractortest.org/).
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+This builds the site, checks it and pushes it to the `gh-pages` branch, which GitHub Pages serves. Merging to `master` does not publish.
