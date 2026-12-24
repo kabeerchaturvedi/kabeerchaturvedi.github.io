@@ -9,14 +9,17 @@
 }
 .kb-container{
   display: flex;
-    padding-top: 15px;
-    padding-bottom: 0;
+  padding: 0 20px 40px 20px;
 }
 
 .center{
   text-align: center;
   justify-content: center;
   padding-top:25px;
+}
+.kb-cola,
+.kb-colb {
+  width: 50%;
 }
 .kb-colb{
   padding: 25px;
@@ -65,6 +68,21 @@
   margin-bottom: 0px !important;
 }
 
-
-
-
+@media screen and (max-width: 768px) {
+  .kb-container {
+    flex-direction: column;
+  }
+  .kb-cola,
+  .kb-colb {
+    width: 100%;
+    padding: 0;
+  }
+  .timeline {
+    min-height: 0;
+    top: 0;
+    padding: 20px;
+  }
+  .timeline .item .content {
+    padding: 0 0 30px 25px;
+  }
+}

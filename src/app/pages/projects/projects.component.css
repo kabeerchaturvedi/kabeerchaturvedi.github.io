@@ -1,6 +1,5 @@
 * {
     box-sizing: border-box;
-    font-family: "Poppins", sans-serif;
 
   }
 .kb-container{
@@ -55,3 +54,31 @@ max-height: 250px;
       width: 100%;
     }
   }
+
+.card-image {
+  width: 40%;
+}
+.card-image .responsive-image {
+  max-width: 500px;
+}
+.card-body {
+  flex-grow: 1;
+}
+
+@media screen and (max-width: 768px) {
+  .kb-container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .card {
+    flex-direction: column;
+    max-height: none;
+  }
+  .card-image {
+    width: 100%;
+    max-height: 220px;
+  }
+  .card-image .responsive-image {
+    max-width: 100%;
+  }
+}

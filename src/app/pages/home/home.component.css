@@ -147,6 +147,28 @@ text-align: center;
     background: #DE463B;
   }
 
+.avatar1 {
+  border-radius: 50%;
+  width: 350px;
+  max-width: 70vw;
+  height: auto;
+}
 
-
-
+@media screen and (max-width: 768px) {
+  .kb-container {
+    min-height: calc(100vh - 48px);
+  }
+  .kb-desc h1 {
+    font-size: 30px;
+  }
+  .wrapper .icon {
+    margin: 0 6px;
+  }
+  .wrapper .icon span {
+    width: 48px;
+    height: 48px;
+  }
+  .wrapper .icon span i {
+    line-height: 48px;
+  }
+}

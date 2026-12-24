@@ -152,3 +152,28 @@
   .page-footer{
     background:#020202;
   }
+
+/* Keep the floating WhatsApp button above the social icons */
+.wp {
+  z-index: 3;
+}
+
+@media screen and (max-width: 768px) {
+  .info {
+    flex-direction: column;
+  }
+  .kb-about {
+    width: 100%;
+    padding: 0 20px;
+  }
+  .wrapper .icon {
+    margin: 0 6px;
+  }
+  .wrapper .icon span {
+    width: 48px;
+    height: 48px;
+  }
+  .wrapper .icon span i {
+    line-height: 48px;
+  }
+}

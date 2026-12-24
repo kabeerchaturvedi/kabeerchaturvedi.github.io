@@ -19,7 +19,7 @@ import { FontAwesomeModule, FaIconLibrary } from '@fortawesome/angular-fontaweso
     ContactComponent,
   ],
   imports: [
-    BrowserModule,FontAwesomeModule
+    BrowserModule, FontAwesomeModule
   ],
   providers: [],
   bootstrap: [AppComponent]

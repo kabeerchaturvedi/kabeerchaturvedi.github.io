@@ -20,15 +20,15 @@
             "tsConfig": "tsconfig.app.json",
             "aot": true,
             "assets": [
+              "src/CNAME",
               "src/favicon.ico",
+              "src/favicon-16x16.png",
+              "src/favicon-32x32.png",
+              "src/apple-touch-icon.png",
               "src/assets"
             ],
             "styles": [
-              "src/styles.css",
-              "node_modules/font-awesome/css/font-awesome.min.css"
-
-              
-              
+              "src/styles.css"
             ],
             "scripts": []
           },

@@ -21,7 +21,6 @@
     float: left;
     width: 25%;
     padding: 10px;
-    flex-gkb-row: 1;
 
   /* padding: 10px; */
 
@@ -52,7 +51,22 @@
 
 
   @media screen and (max-width: 600px) {
+    .kb-row {
+      margin-left: 10px;
+      margin-right: 10px;
+    }
     .column {
-      width: 100%;
+      width: 50%;
+    }
+    .column .card .responsive-image {
+      max-width: 100%;
+      height: 100px !important; /* some logos set their height inline */
+      object-fit: contain;
+    }
+    .card-content {
+      padding: 12px;
+    }
+    .card-content .card-title {
+      font-size: 18px;
     }
   }
