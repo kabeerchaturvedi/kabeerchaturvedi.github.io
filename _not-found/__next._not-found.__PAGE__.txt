@@ -1,0 +1,28 @@
+1:"$Sreact.fragment"
+2:"/_next/static/chunks/12zzghlqdi8c5.js"
+3:I[39756,["$2"],"default"]
+4:I[37457,["$2"],"default"]
+5:"/_next/static/chunks/2-ue40fbvxqhl.js"
+6:I[22016,["$2","$5"],""]
+d:I[97367,["$2"],"OutletBoundary"]
+e:"$Sreact.suspense"
+11:"ViewportBoundary"
+12:I[97367,["$2"],"$11"]
+13:"MetadataBoundary"
+14:I[97367,["$2"],"$13"]
+15:I[27201,["$2"],"IconMark"]
+:HL["/_next/static/chunks/125rg89situ6z.css","style"]
+8:X
+b:X
+b:C
+c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","main",null,{"className":"not-found","children":[["$","h1",null,{"children":"Page not found"}],["$","p",null,{"children":"There is nothing at this address."}],["$","$L6",null,{"className":"button","href":"/","children":"Go to the home page"}]]}],[["$","script","script-0",{"src":"/_next/static/chunks/2-ue40fbvxqhl.js","async":true}]],["$","$Ld",null,{"children":["$","$e",null,{"name":"Next.MetadataOutlet","children":"$@f"}]}]]}],"p":"$@10","v":null,"s":"$8"}}]]
+9:[["children",{"s":"/_not-found","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@a","v":"$b","s":"$8"},"c":"$Qc"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/125rg89situ6z.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/12zzghlqdi8c5.js","async":true}]],["$","html",null,{"lang":"en","className":"p9PK3a_variable CxiPNW_variable vBXYDG_variable KljwnW_variable","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"try{const t=localStorage.getItem(\"theme\");if(t===\"light\"||t===\"dark\")document.documentElement.dataset.theme=t}catch{}try{if(location.pathname===\"/\"){const all=[\"en\",\"hi\",\"es\",\"fr\",\"de\"];const l=localStorage.getItem(\"language\")||navigator.languages.map(x=>x.slice(0,2)).find(x=>all.includes(x));if(l!==\"en\"&&all.includes(l))location.replace(\"/\"+l+\"/\"+location.hash)}}catch{}"}}]}],["$","body",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[["$","main",null,{"className":"not-found","children":[["$","h1",null,{"children":"Page not found"}],["$","p",null,{"children":"There is nothing at this address."}],["$","$L6",null,{"className":"button","href":"/","children":"Go to the home page"}]]}],[]]}]}]]}]]}],"p":"$@7","v":null,"s":"$8"},"c":"$Q9"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L12",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#efedf0","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#0e0d11","media":"(prefers-color-scheme: dark)"}]]}],["$","$L14",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Kabeer Chaturvedi"}],["$","meta","1",{"name":"description","content":"Kabeer Chaturvedi, frontend engineer: experience, projects, skills and contact details."}],["$","link","2",{"rel":"manifest","href":"/site.webmanifest"}],["$","meta","3",{"property":"og:title","content":"Kabeer Chaturvedi"}],["$","meta","4",{"property":"og:description","content":"Experience, projects, skills and contact details."}],["$","meta","5",{"property":"og:image","content":"https://kabeerchaturvedi.com/images/kabeer-chaturvedi.jpg"}],["$","meta","6",{"property":"og:type","content":"website"}],["$","meta","7",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","8",{"name":"twitter:title","content":"Kabeer Chaturvedi"}],["$","meta","9",{"name":"twitter:description","content":"Experience, projects, skills and contact details."}],["$","meta","10",{"name":"twitter:image","content":"https://kabeerchaturvedi.com/images/kabeer-chaturvedi.jpg"}],["$","link","11",{"rel":"icon","href":"/favicon.ico","sizes":"any"}],["$","link","12",{"rel":"icon","href":"/favicon-32x32.png","sizes":"32x32","type":"image/png"}],["$","link","13",{"rel":"icon","href":"/favicon-16x16.png","sizes":"16x16","type":"image/png"}],["$","link","14",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png"}],["$","$L15","15",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@16","v":null,"s":"$8"}},"u":"$@17","b":"iiEDVwoSOUvEx-Oz3J4UX"}
+f:null
+8:300
+17:true
+8:C
+a:"$undefined"
+7:"$undefined"
+16:"$undefined"
+10:"$undefined"
