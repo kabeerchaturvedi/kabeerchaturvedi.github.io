@@ -1,27 +1,40 @@
-# PortfolioApp
+# Kabeer Chaturvedi's portfolio
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 11.1.1.
+The site at [kabeerchaturvedi.com](https://kabeerchaturvedi.com), built with Next.js, React and Three.js.
 
-## Development server
+## Run it
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
+Needs Node 20.9 or newer (`nvm use` reads the version from `.nvmrc`).
 
-## Code scaffolding
+```sh
+npm install
+npm run dev
+```
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+Then open http://localhost:3000.
 
-## Build
+## Change it
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory. Use the `--prod` flag for a production build.
+- `src/content.ts` holds all the wording, links, jobs, projects and technologies.
+- `src/app/page.tsx` is the page, and `src/app/globals.css` is its look.
+- `src/components/Blocks.tsx` is the 3D "KC" in the hero. `src/components/monogram.ts` is the grid the letters are drawn on.
+- `public/` holds images, icons and the `CNAME` file for the domain.
 
-## Running unit tests
+## Check it
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+```sh
+npm run lint
+npm run typecheck
+npm run build
+npm test
+```
 
-## Running end-to-end tests
+`npm test` checks the built site in `out/`, so build first.
 
-Run `ng e2e` to execute the end-to-end tests via [Protractor](http://www.protractortest.org/).
+## Publish it
 
-## Further help
+```sh
+npm run deploy
+```
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+This builds the site, checks it and pushes it to the `gh-pages` branch, which GitHub Pages serves. Merging to `master` does not publish.
