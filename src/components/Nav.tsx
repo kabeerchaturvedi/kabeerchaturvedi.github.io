@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { sections, site } from "@/content";
 
-export function Nav() {
+/** A slim upright bar on the left. On small screens it lies along the bottom instead. */
+export function Nav({ label, sections }: { label: string; sections: { id: string; label: string }[] }) {
   const [active, setActive] = useState(sections[0].id);
 
   useEffect(() => {
@@ -19,20 +19,15 @@ export function Nav() {
       if (element) observer.observe(element);
     }
     return () => observer.disconnect();
-  }, []);
+  }, [sections]);
 
   return (
-    <header className="nav">
-      <a className="brand" href="#home">
-        {site.name}
-      </a>
-      <nav aria-label="Sections">
-        {sections.map(({ id, label }) => (
-          <a key={id} href={`#${id}`} aria-current={active === id ? "location" : undefined}>
-            {label}
-          </a>
-        ))}
-      </nav>
-    </header>
+    <nav className="nav" aria-label={label}>
+      {sections.map(({ id, label }) => (
+        <a key={id} href={`#${id}`} aria-current={active === id ? "location" : undefined}>
+          {label}
+        </a>
+      ))}
+    </nav>
   );
 }

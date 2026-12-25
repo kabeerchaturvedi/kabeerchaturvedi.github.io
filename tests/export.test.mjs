@@ -20,6 +20,14 @@ test("every section in the menu exists", () => {
   for (const target of targets) assert.ok(ids.includes(target.slice(1)), `${target} has no section`);
 });
 
+test("every language has its own page", () => {
+  for (const code of ["hi", "es", "fr", "de"]) {
+    const page = readFileSync(new URL(`${code}/index.html`, out), "utf8");
+    assert.ok(page.includes(`<div lang="${code}">`), `${code} is not marked as ${code}`);
+    assert.ok(!page.includes("See my experience"), `${code} still has English buttons`);
+  }
+});
+
 test("every local file the page uses is in the build", () => {
   const files = [...attribute("src"), ...attribute("href")].filter((path) => /^\/[^/]/.test(path));
   assert.ok(files.length > 20);
