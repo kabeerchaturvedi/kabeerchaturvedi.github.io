@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
 
 // Checks the built site in out/, so run `npm run build` first.
@@ -34,4 +34,10 @@ test("every local file the page uses is in the build", () => {
   for (const file of files) {
     assert.ok(existsSync(new URL(`.${file.split("?")[0]}`, out)), `${file} is missing`);
   }
+});
+
+// The deploy publishes hidden files too, so a .env left in public/ would go online.
+test("no hidden files are published by accident", () => {
+  const hidden = readdirSync(out, { recursive: true }).filter((path) => /(^|[\\/])\./.test(path));
+  assert.deepEqual(hidden, [".nojekyll"]);
 });
