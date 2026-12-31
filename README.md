@@ -22,6 +22,7 @@ Then open http://localhost:3000.
 - `src/components/Philosophy.tsx` and `lattice.ts` draw the floating words.
 - `public/audio/evening-ride.m4a` is the background music, made for this site from generated sounds, so it needs no licence. To use another track, put the file in `public/audio/` and change `music` in `src/content.ts`. Only publish music you have the rights to.
 - `public/images/iphone.webp` is cut out of [a photo by Ka Kit Pang](https://commons.wikimedia.org/wiki/File:IPhone_15_pro.png), licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The cut-out keeps that licence, and the credit in the page footer has to stay while the picture is used.
+- `analyticsToken` in `src/content.ts` is the site token from [Cloudflare Web Analytics](https://dash.cloudflare.com/?to=/:account/web-analytics), where the visitor numbers are. Leave it empty to count nothing.
 - `public/` holds images, icons and the `CNAME` file for the domain.
 
 ## Check it
