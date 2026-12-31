@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { type SubmitEvent, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { Portrait } from "./Portrait";
 
 type Labels = Record<
   "back" | "today" | "greeting" | "ask" | "name" | "namePlaceholder" | "note" | "notePlaceholder" | "send" | "subject" | "sent",
@@ -59,7 +60,7 @@ export function SayHi({ email, language, labels }: { email: string; language: st
             {labels.back}
           </a>
           <div className="contact-name">
-            <Image src="/images/kabeer-chaturvedi.jpg" alt="" width={800} height={800} />
+            <Portrait alt="" sizes="40px" />
             <strong>Kabeer</strong>
             <span>iMessage</span>
           </div>

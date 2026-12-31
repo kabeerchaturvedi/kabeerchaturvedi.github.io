@@ -7,7 +7,8 @@ import { languages } from "@/translations/languages";
 import "./globals.css";
 
 const body = Space_Grotesk({ subsets: ["latin"], variable: "--font-body" });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
+// Only small labels use it, so it can wait for the headline and the photo.
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", preload: false });
 // Stands in for Apple's font in the chat, on devices that do not have it.
 const apple = Inter({ subsets: ["latin"], variable: "--font-apple", preload: false });
 // Space Grotesk has no Hindi letters. The browser only downloads this one on the Hindi page.
@@ -16,19 +17,11 @@ const hindi = Noto_Sans_Devanagari({ subsets: ["devanagari"], variable: "--font-
 // Runs before the page is drawn, so a saved theme never flashes the other one first.
 const applySavedTheme = `try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}`;
 
-// A first visit to the home page opens in the browser's language. A choice from the menu wins after that.
-const openInLanguage = `try{if(location.pathname==="/"){const all=${JSON.stringify(Object.keys(languages))};const l=localStorage.getItem("language")||navigator.languages.map(x=>x.slice(0,2)).find(x=>all.includes(x));if(l!=="en"&&all.includes(l))location.replace("/"+l+"/"+location.hash)}}catch{}`;
+// The home page opens in the language a visitor chose before. Nobody is moved by a guess about their language.
+const openInLanguage = `try{if(location.pathname==="/"){const all=${JSON.stringify(Object.keys(languages))};const l=localStorage.getItem("language");if(l!=="en"&&all.includes(l))location.replace("/"+l+"/"+location.hash)}}catch{}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: site.name,
-  description: site.description,
-  openGraph: {
-    type: "website",
-    title: site.name,
-    description: "Experience, projects, skills and contact details.",
-    images: ["/images/kabeer-chaturvedi.jpg"],
-  },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },

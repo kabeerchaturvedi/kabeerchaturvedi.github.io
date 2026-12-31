@@ -168,7 +168,8 @@ h1, h2, h3, h4 { line-height: 1.05; letter-spacing: -0.03em; font-weight: 700; t
 }
 .hero-photo, .hero-photo img, .hero-photo canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero-photo img { object-fit: cover; object-position: 92% 85%; }
-.hero-photo:not([data-state="still"]) img { opacity: 0; }
+/* A faint photo shows from the start, and the pieces settle on top of it. At opacity 0 the page would only count as loaded once they had. */
+.hero-photo:not([data-state="still"]) img { opacity: 0.25; }
 .hero-photo:not([data-state="moving"]) canvas { visibility: hidden; }
 /* The name sits on a tab that grows out of the first panel, which overlaps the photo by --lap. */
 .hero { --lap: 32px; --gap: 88px; }
@@ -407,6 +408,9 @@ h1, h2, h3, h4 { line-height: 1.05; letter-spacing: -0.03em; font-weight: 700; t
 
 footer { display: flex; flex-wrap: wrap; gap: 4px 24px; justify-content: space-between; max-width: 1240px; width: calc(100% - 176px); margin: 0 auto; padding: 12px 12px 32px; color: var(--muted); font-size: 0.875rem; }
 
+footer nav { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+/* The device's own letters, or the Hindi link would download the whole Hindi font on every page. */
+footer nav a { font-family: system-ui, sans-serif; }
 footer a { text-decoration: underline; text-underline-offset: 3px; }
 
 .not-found { display: grid; place-content: center; justify-items: center; gap: 20px; min-height: 100svh; padding: 24px; text-align: center; }
@@ -471,6 +475,8 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .hero-text > * { animation: rise 0.9s 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+  /* The name and tagline are the largest things on a phone's first screen. They move without fading, so they count as loaded at once. */
+  .hero-text > :is(h1, p) { animation-name: rise-solid; }
   .hero-text > p { animation-delay: 0.35s; }
   .hero-text > .actions { animation-delay: 0.5s; }
   @supports (animation-timeline: view()) {
@@ -478,6 +484,7 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
   }
 }
 @keyframes rise { from { opacity: 0; transform: translateY(28px); } }
+@keyframes rise-solid { from { transform: translateY(28px); } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
