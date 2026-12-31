@@ -13,7 +13,7 @@ export const site = {
   /** Background music. It only starts when a visitor presses play. Empty hides the button. */
   music: "/audio/evening-ride.m4a",
   /** Site token from Cloudflare Web Analytics, which counts visits. It is public. Empty loads no analytics. */
-  analyticsToken: "",
+  analyticsToken: "79c0bbad627144fbbc29d2e95f976cf2",
   github: "https://github.com/kabeerchaturvedi",
   linkedin: "https://www.linkedin.com/in/kabeerchaturvedi",
   spotify: "https://open.spotify.com/user/3156oofjmkryialfn7slqcueu3yq",
