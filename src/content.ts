@@ -6,7 +6,10 @@
 export const site = {
   name: "Kabeer Chaturvedi",
   url: "https://kabeerchaturvedi.com",
-  description: "Kabeer Chaturvedi, frontend engineer: experience, projects, skills and contact details.",
+  /** Shown in search results and browser tabs. */
+  title: "Kabeer Chaturvedi | Senior Frontend Engineer | React & TypeScript",
+  description: "Kabeer Chaturvedi is a senior frontend engineer in India, building web apps since 2018 with React, TypeScript, Angular and SPFx. See projects and contact.",
+  jobTitle: "Senior Frontend Engineer",
   email: "kbrchaturvedi@gmail.com",
   /** Paste a public CV link here and the "Download CV" button appears. */
   cv: "",
@@ -17,7 +20,7 @@ export const site = {
   github: "https://github.com/kabeerchaturvedi",
   linkedin: "https://www.linkedin.com/in/kabeerchaturvedi",
   spotify: "https://open.spotify.com/user/3156oofjmkryialfn7slqcueu3yq",
-  tagline: "Frontend engineer working with React and TypeScript, currently at Infosys.",
+  tagline: "Senior frontend engineer working with React, TypeScript and SharePoint Framework, currently at Infosys.",
 };
 
 export const sections = [
@@ -33,7 +36,8 @@ export const sections = [
 export type Tone = "plain" | "mint" | "plum" | "gold" | "ember";
 
 export const about = {
-  role: "Frontend engineer, Infosys, India",
+  company: "Infosys",
+  role: "Senior frontend engineer, India",
   headline: "Interfaces that are clear, quick and",
   headlineEnd: "easy to use.",
   text: "I have been building for the web professionally since 2018, first with Angular at Capgemini and now with React, TypeScript and SharePoint at Infosys. I have also worked on Shopify projects. Outside work I am exploring Python, FastAPI and AI tools.",
@@ -80,7 +84,7 @@ export const experience: {
   {
     company: "Capgemini",
     role: "Senior Analyst",
-    dates: "September 2018 to 2022",
+    dates: "September 2018 to May 2022",
     summary: "Frontend work on UAC features and the components the team shared.",
     points: [
       "Developed new UAC features that met every compliance requirement and raised customer satisfaction.",
@@ -137,13 +141,13 @@ export const projects: {
 }[] = [
   {
     title: "The Sneaker Archive",
-    text: "A personal sneaker gallery. Five pairs stand on an oak shelf. Hover to meet a pair, click to enlarge it and see how it styles.",
+    text: "A personal sneaker gallery. Ten pairs sit in clear display boxes on a wall. Hover to meet a pair, click to open it and read its details.",
     stack: ["React", "TypeScript", "Framer Motion", "Sass"],
-    link: "https://github.com/kabeerchaturvedi/sneaker-archive",
+    link: "https://kabeerchaturvedi.com/sneaker-archive/",
     tone: "gold",
     image: {
       src: "/images/sneaker-archive.webp",
-      alt: "The Sneaker Archive: five sneakers standing on a wooden shelf",
+      alt: "The Sneaker Archive: ten sneakers in clear display boxes",
       width: 1280,
       height: 800,
     },

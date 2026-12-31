@@ -3,14 +3,17 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { HeroPhoto } from "@/components/HeroPhoto";
+import { LanguageLinks } from "@/components/LanguageLinks";
 import { Nav } from "@/components/Nav";
 import { Philosophy } from "@/components/Philosophy";
+import { Portrait } from "@/components/Portrait";
 import { SayHi } from "@/components/SayHi";
+import { StructuredData } from "@/components/StructuredData";
 import { Tools } from "@/components/Tools";
 import { Year } from "@/components/Year";
 import { about, contact, education, experience, philosophy, projects, sections, site, skills, stats } from "@/content";
 import { translator } from "@/translations";
-import { isLanguage, languages, pathFor } from "@/translations/languages";
+import { alternatesFor, isLanguage, languages, pathFor } from "@/translations/languages";
 
 type Props = { params: Promise<{ lang?: string[] }> };
 
@@ -29,12 +32,20 @@ async function languageOf({ params }: Props) {
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const language = await languageOf(props);
-  const codes = Object.keys(languages).filter(isLanguage);
+  const t = translator(language);
+  const title = t(site.title);
+  const description = t(site.description);
   return {
-    description: translator(language)(site.description),
-    alternates: {
-      canonical: pathFor(language),
-      languages: { ...Object.fromEntries(codes.map((code) => [code, pathFor(code)])), "x-default": "/" },
+    title,
+    description,
+    alternates: { canonical: pathFor(language), languages: alternatesFor() },
+    openGraph: {
+      type: "website",
+      url: pathFor(language),
+      siteName: site.name,
+      title,
+      description,
+      images: [{ url: "/images/kabeer-chaturvedi-share.jpg", width: 1200, height: 630, alt: site.name }],
     },
   };
 }
@@ -70,6 +81,7 @@ export default async function Home(props: Props) {
 
   return (
     <div lang={language}>
+      <StructuredData language={language} description={t(site.description)} />
       <Nav label={t("Sections")} sections={sections.map(({ id, label }) => ({ id, label: t(label) }))} />
       <Tools
         language={language}
@@ -102,12 +114,7 @@ export default async function Home(props: Props) {
         <div className="panels">
           <section id="about" className="panel about">
             <div className="me ember">
-              <Image
-                src="/images/kabeer-chaturvedi.jpg"
-                alt={t("Kabeer Chaturvedi at the Gateway of India")}
-                width={800}
-                height={800}
-              />
+              <Portrait alt={t("Kabeer Chaturvedi at the Gateway of India")} sizes="(max-width: 1100px) 100vw, 420px" />
               <div>
                 <p className="me-role">{t(about.role)}</p>
                 <div className="actions">
@@ -331,6 +338,7 @@ export default async function Home(props: Props) {
 
       <footer>
         <span>{site.name}</span>
+        <LanguageLinks label={t("Language")} />
         <span>
           <a href="https://commons.wikimedia.org/wiki/File:IPhone_15_pro.png" {...external}>
             {t("iPhone photo")}: Ka Kit Pang

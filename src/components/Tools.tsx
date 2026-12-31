@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { site } from "@/content";
-import { type Language, languages, pathFor } from "@/translations/languages";
+import { type Language, languages, pathFor, rememberLanguage } from "@/translations/languages";
 import { music } from "./music";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -34,11 +34,7 @@ export function Tools({ language, labels }: { language: Language; labels: Labels
   }, []);
 
   function change(next: Language) {
-    try {
-      localStorage.setItem("language", next);
-    } catch {
-      // Storage can be blocked. The link still works for this visit.
-    }
+    rememberLanguage(next);
     router.push(pathFor(next), { scroll: false });
   }
 

@@ -61,7 +61,9 @@ export function HeroPhoto({ alt }: { alt: string }) {
   return (
     <div className="hero-photo" data-state={state}>
       <picture>
+        <source type="image/avif" media="(max-aspect-ratio: 1/1)" srcSet="/images/ride.avif" width={985} height={1665} />
         <source media="(max-aspect-ratio: 1/1)" srcSet="/images/ride.webp" width={985} height={1665} />
+        <source type="image/avif" srcSet="/images/ride-wide.avif" />
         <img ref={photo} src="/images/ride-wide.webp" alt={alt} width={1960} height={1100} fetchPriority="high" />
       </picture>
       <canvas ref={canvas} aria-hidden="true" />
