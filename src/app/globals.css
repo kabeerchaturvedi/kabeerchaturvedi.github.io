@@ -313,6 +313,14 @@ h1, h2, h3, h4 { line-height: 1.05; letter-spacing: -0.03em; font-weight: 700; t
 .project:hover h3 span { translate: 3px -3px; }
 .project p { margin-block: 10px 18px; color: var(--muted); }
 .project .chips { margin-top: auto; }
+/* The first project fills a row, with its picture beside the text. */
+@media (min-width: 761px) {
+  .projects > li:first-child { grid-column: 1 / -1; }
+  li:first-child > .project { display: grid; grid-template: 1fr auto 1fr / minmax(0, 3fr) minmax(0, 2fr); column-gap: 18px; padding-bottom: 14px; }
+  li:first-child > .project .preview { grid-row: 1 / -1; }
+  li:first-child > .project h3 { align-self: end; }
+  li:first-child > .project .chips { margin-top: 0; align-content: start; }
+}
 
 /* Skills */
 .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
