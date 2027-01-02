@@ -166,7 +166,7 @@ export default async function Home(props: Props) {
                 </div>
                 <ul className="stats">
                   {stats.map((stat) => (
-                    <li key={stat.label} className={`tile corner ${stat.tone}`}>
+                    <li key={stat.label} className={`tile ${stat.tone}`}>
                       <strong>{stat.value}</strong>
                       {t(stat.label)}
                     </li>
@@ -242,16 +242,6 @@ export default async function Home(props: Props) {
             </ul>
           </section>
 
-        </div>
-
-        <Philosophy
-          label={t("How I work")}
-          words={philosophy.words.map(t)}
-          smallWords={philosophy.smallWords.map(t)}
-          beliefs={philosophy.beliefs.map(({ title, text }) => ({ title: t(title), text: t(text) }))}
-        />
-
-        <div className="panels">
           <section id="projects" className="panel">
             <Heading label={t("Projects")} title={t("Four things I built and would show you first.")}>
               {t("The code for all of them is on my GitHub.")}
@@ -281,13 +271,21 @@ export default async function Home(props: Props) {
               ))}
             </ul>
           </section>
+        </div>
 
+        <Philosophy
+          label={t("How I work")}
+          words={philosophy.words.map(t)}
+          smallWords={philosophy.smallWords.map(t)}
+          beliefs={philosophy.beliefs.map(({ title, text }) => ({ title: t(title), text: t(text) }))}
+        />
+
+        <div className="panels">
           <section id="skills" className="panel">
             <Heading label={t("Skills")} title={t("Frontend first, with enough backend to ship the whole thing.")} />
             <ul className="skills">
-              {skills.map((group, index) => (
-                <li key={group.title} className={`tile corner reveal ${group.tone}`}>
-                  <p className="label">0{index + 1}</p>
+              {skills.map((group) => (
+                <li key={group.title} className={`tile reveal ${group.tone}`}>
                   <h3>{t(group.title)}</h3>
                   <ul>
                     {group.items.map((item) => (

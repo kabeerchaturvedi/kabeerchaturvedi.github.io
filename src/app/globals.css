@@ -63,7 +63,7 @@ img { display: block; max-width: 100%; height: auto; }
 h1, h2, h3, h4 { line-height: 1.05; letter-spacing: -0.03em; font-weight: 700; text-wrap: balance; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
-.label { font: 500 0.75rem/1.5 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; }
+.label { font-size: 0.875rem; font-weight: 500; line-height: 1.5; }
 .lead { font-size: 1.125rem; color: var(--muted); max-width: 60ch; }
 
 /* Hindi letters join at the top and carry marks above, so they need their own spacing. */
@@ -92,6 +92,7 @@ h1, h2, h3, h4 { line-height: 1.05; letter-spacing: -0.03em; font-weight: 700; t
 .button.quiet:hover { background: var(--line); }
 .button.dark { background: var(--night); color: #fff; }
 .button.dark:hover { background: #40203a; }
+.button:active { transform: scale(0.97); }
 .actions { display: flex; flex-wrap: wrap; gap: 0.625rem; }
 
 /* Navigation */
@@ -207,20 +208,6 @@ h1, h2, h3, h4 { line-height: 1.05; letter-spacing: -0.03em; font-weight: 700; t
 #skills { --tint: var(--sage); }
 .tile { border-radius: 22px; padding: 24px; }
 .tile:not(.ember, .plum, .mint, .gold) { background: var(--tile); box-shadow: inset 0 0 0 1px var(--line), 0 20px 36px -22px var(--shade), 0 2px 5px var(--shade-near); }
-.corner { position: relative; }
-.corner::after {
-  content: "";
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  width: 10px;
-  height: 10px;
-  border: solid currentColor;
-  border-width: 2px 2px 0 0;
-  opacity: 0.55;
-  transition: translate 0.25s;
-}
-.corner:hover::after { translate: 3px -3px; }
 
 .heading { display: grid; grid-template-columns: 3fr 2fr; gap: 16px 48px; align-items: end; margin-bottom: 36px; }
 .heading:not(:has(> p)) { grid-template-columns: 1fr; }
@@ -279,7 +266,7 @@ h1, h2, h3, h4 { line-height: 1.05; letter-spacing: -0.03em; font-weight: 700; t
 .job { display: grid; grid-template-columns: 5fr 7fr; gap: 28px 48px; padding: clamp(22px, 3.2vw, 40px); }
 .job-head .label { color: var(--muted); }
 .job h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin: 14px 0 10px; font-size: clamp(2.25rem, 4.6vw, 3.75rem); letter-spacing: -0.045em; }
-.now { padding: 5px 12px; border-radius: 99px; background: #17794a; color: #fff; font: 600 0.75rem/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+.now { padding: 5px 12px; border-radius: 99px; background: #17794a; color: #fff; font-size: 0.875rem; font-weight: 600; line-height: 1.4; letter-spacing: 0; }
 .job-role { margin-bottom: 22px; font-size: 1.25rem; font-weight: 500; color: var(--accent); }
 .job .lead { font-size: 1.375rem; line-height: 1.35; color: var(--ink); font-weight: 500; }
 .points { display: grid; gap: 14px; margin-top: 22px; font-size: 1.0625rem; color: var(--muted); }
@@ -295,7 +282,7 @@ h1, h2, h3, h4 { line-height: 1.05; letter-spacing: -0.03em; font-weight: 700; t
 
 /* Philosophy: the page scrolls through it while the stage stays put */
 .philosophy { background: #110d15; color: #fff; }
-.philosophy[data-live] { height: 300svh; }
+.philosophy[data-live] { height: 170svh; }
 .stage { position: relative; display: flex; align-items: flex-end; min-height: 100svh; overflow: hidden; }
 .philosophy[data-live] .stage { position: sticky; top: 0; height: 100svh; }
 .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -329,13 +316,13 @@ h1, h2, h3, h4 { line-height: 1.05; letter-spacing: -0.03em; font-weight: 700; t
 
 /* Skills */
 .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.skills h3 { margin: 12px 0 14px; font-size: 1.375rem; }
+.skills h3 { margin: 0 0 14px; font-size: 1.375rem; }
 .skills > li { min-height: 240px; }
 .skills > li ul { display: grid; gap: 5px; font-size: 0.9375rem; }
 
 /* Say hi */
 .contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); gap: 32px clamp(32px, 6vw, 88px); align-items: center; }
-.contact h2 { margin-bottom: 24px; font-size: clamp(4rem, 13vw, 9.5rem); line-height: 0.95; letter-spacing: -0.06em; color: #fff; }
+.contact h2 { margin-bottom: 24px; font-size: clamp(4rem, 13vw, 9.5rem); line-height: 0.95; letter-spacing: -0.06em; }
 .contact .lead { color: var(--night); font-weight: 500; }
 .contact ul { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 32px; }
 .contact ul > :first-child { grid-column: 1 / -1; }
@@ -352,7 +339,8 @@ h1, h2, h3, h4 { line-height: 1.05; letter-spacing: -0.03em; font-weight: 700; t
   transition: transform 0.2s, background-color 0.2s;
 }
 .contact li a:hover { transform: translateY(-3px); background: #40203a; }
-.contact li .label { grid-column: 1 / -1; color: #d9c3cf; letter-spacing: 0.04em; text-transform: none; }
+.contact li a:active { transform: scale(0.98); }
+.contact li .label { grid-column: 1 / -1; color: #d9c3cf; }
 .contact li strong { font-size: 0.9375rem; font-weight: 600; overflow-wrap: anywhere; }
 
 /* A photo of a phone with the screen cut out. The form sits behind it and shows through. */
@@ -462,7 +450,7 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
   .contact ul { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .contact li a { grid-template-columns: 5rem minmax(0, 1fr) auto; padding: 13px 14px; }
   .contact li strong { font-size: 0.875rem; }
-  .contact li .label { grid-column: auto; letter-spacing: 0; }
+  .contact li .label { grid-column: auto; }
 }
 @media (max-aspect-ratio: 1/1), (max-width: 760px) {
   /* No room side by side: the tab is as wide as the panel, and the photo ends just below its top. */
