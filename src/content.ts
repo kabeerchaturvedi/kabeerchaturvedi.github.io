@@ -140,6 +140,19 @@ export const projects: {
   lines?: string[];
 }[] = [
   {
+    title: "Feedback Intelligence",
+    text: "Turns scattered customer messages into one list of issues, ranked by business impact. Every AI statement links to the messages behind it.",
+    stack: ["TypeScript", "Next.js", "PostgreSQL", "Ollama"],
+    link: "https://github.com/kabeerchaturvedi/customer-feedback-intelligence",
+    tone: "mint",
+    image: {
+      src: "/images/feedback-intelligence.webp",
+      alt: "Feedback Intelligence: a table of issues ranked by priority, with customers and revenue",
+      width: 1280,
+      height: 800,
+    },
+  },
+  {
     title: "The Sneaker Archive",
     text: "A personal sneaker gallery. Ten pairs sit in clear display boxes on a wall. Hover to meet a pair, click to open it and read its details.",
     stack: ["React", "TypeScript", "Framer Motion", "Sass"],
@@ -179,10 +192,10 @@ export const projects: {
 ];
 
 export const skills: { title: string; items: string[]; tone: Tone }[] = [
-  { title: "Languages & frameworks", items: ["React", "TypeScript", "JavaScript", "Angular", "HTML5 / CSS3"], tone: "mint" },
+  { title: "Languages & frameworks", items: ["React", "Next.js", "TypeScript", "JavaScript", "Angular", "HTML5 / CSS3"], tone: "mint" },
   { title: "UI & motion", items: ["Framer Motion", "Tailwind CSS", "Bootstrap", "Materialize", "Sass"], tone: "plain" },
   { title: "Platforms", items: ["SharePoint", "SharePoint Framework (SPFx)", "PnP / REST APIs", "Shopify"], tone: "plum" },
-  { title: "Backend & data", items: ["Node.js / Express", "Python / FastAPI", "MongoDB", "MySQL", "OracleDB"], tone: "plain" },
+  { title: "Backend & data", items: ["Node.js / Express", "Python / FastAPI", "PostgreSQL", "MongoDB", "MySQL", "OracleDB"], tone: "plain" },
   { title: "AI projects", items: ["Gemini API", "LangChain", "Ollama", "Qdrant"], tone: "gold" },
   { title: "Build & tooling", items: ["Vite", "Webpack", "Gulp / Grunt / Bower", "Docker", "Git / GitHub"], tone: "plain" },
 ];

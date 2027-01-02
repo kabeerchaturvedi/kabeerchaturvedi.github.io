@@ -243,7 +243,7 @@ export default async function Home(props: Props) {
           </section>
 
           <section id="projects" className="panel">
-            <Heading label={t("Projects")} title={t("Four things I built and would show you first.")}>
+            <Heading label={t("Projects")} title={t("Five things I built and would show you first.")}>
               {t("The code for all of them is on my GitHub.")}
             </Heading>
             <ul className="projects">
