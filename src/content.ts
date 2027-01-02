@@ -12,7 +12,7 @@ export const site = {
   jobTitle: "Senior Frontend Engineer",
   email: "kbrchaturvedi@gmail.com",
   /** Paste a public CV link here and the "Download CV" button appears. */
-  cv: "",
+  cv: "https://drive.google.com/file/d/1v_l6j1lR7Wp2g4OS870djuYJU9SN6Y57/view?usp=sharing",
   /** Background music. It only starts when a visitor presses play. Empty hides the button. */
   music: "/audio/evening-ride.m4a",
   /** Site token from Cloudflare Web Analytics, which counts visits. It is public. Empty loads no analytics. */
